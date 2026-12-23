@@ -32,3 +32,8 @@ build/
 # system files
 .DS_Store
 Thumbs.db
+
+# design skill working files
+.impeccable/
+.taste-skill/
+.claude/skills/impeccable/scripts/bin/
