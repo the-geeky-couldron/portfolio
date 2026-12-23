@@ -27,6 +27,7 @@ Always shown whole. Never crop a screen to fill a shape.
 | Page transition made of dots | `src/lib/router.jsx` |
 | Magnetic buttons, tilting screens, scroll entrances | `src/lib/effects.js` |
 
+- The field is a dot matrix: an even 10px grid of small round dots that grow and brighten near the pointer. Never lines or dashes.
 - Dots fade behind text. New text elements must match `QUIET` in `field.js`.
 - Navigation can be interrupted, and the last click wins.
 - Tilt and magnetism need a mouse. On touch screens the field follows the finger, or drifts by itself.

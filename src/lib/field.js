@@ -1,15 +1,17 @@
-// The site-wide dot field. Dashes gather in a loose ring around the pointer,
-// lean towards it and part in the middle. One canvas, one loop.
+// The site-wide dot matrix: an even grid of small round dots. They swell and
+// light up in a loose ring around the pointer and lean out of its way.
+// One canvas, one loop.
 import { motionOn, onMotionChange } from "./motion.js";
 import { worlds } from "./tint.js";
 
 export const defaults = { ring: 1, density: 1, speed: 1, mode: "ring" };
 export const settings = { ...defaults };
 
-// Dots fade out behind these, so text stays easy to read.
-const QUIET = "main :is(h1, h2, h3, p, dt, dd, blockquote, figcaption, label, summary), main .timeline ul, main .results ol";
+// Dots fade out behind these, so text and drawings stay clear.
+const QUIET = "main :is(h1, h2, h3, p, dt, dd, blockquote, figcaption, label, summary), main .timeline ul, main .results ol, main .dot-scene";
 
-const LEVELS = 6;
+const LEVELS = 7;
+const CLEAR = 30; // px of fade around text
 const COLOURS = 5;
 let instance = null;
 
@@ -24,7 +26,9 @@ export function startField(canvas) {
   const pointer = { x: 0, y: 0, seen: -1e9 };
   const focus = { x: 0, y: 0 };
   const ripples = [];
+  const range = document.createRange();
   let zones = [], measured = -1e9;
+  let gap = 10, cols = 0, rows = 0, open = new Float32Array(0), openAt = NaN;
   const buckets = Array.from({ length: LEVELS * COLOURS }, () => []);
 
   const resize = () => {
@@ -32,18 +36,13 @@ export function startField(canvas) {
     w = innerWidth; h = innerHeight;
     canvas.width = w * dpr; canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const count = Math.min(1900, Math.max(380, (w * h) / 720)) * settings.density;
-    const gap = Math.sqrt((w * h) / count);
+    gap = Math.max(10, Math.sqrt((w * h) / 13000)) / Math.sqrt(settings.density);
+    cols = Math.ceil(w / gap) + 1; rows = Math.ceil(h / gap) + 1;
+    open = new Float32Array(cols * rows);
+    measured = -1e9;
     dots = [];
-    for (let y = gap / 2; y < h + gap; y += gap) {
-      for (let x = gap / 2; x < w + gap; x += gap) {
-        dots.push({
-          x: x + (Math.random() - 0.5) * gap * 1.1,
-          y: y + (Math.random() - 0.5) * gap * 1.1,
-          s: Math.random() * 6.28,
-          c: (Math.random() * COLOURS) | 0,
-        });
-      }
+    for (let j = 0; j < rows; j++) {
+      for (let i = 0; i < cols; i++) dots.push({ x: i * gap, y: j * gap, c: (Math.random() * COLOURS) | 0 });
     }
     if (!focus.x) { focus.x = w * 0.5; focus.y = h * 0.45; }
     if (!motionOn()) draw(0);
@@ -52,25 +51,40 @@ export function startField(canvas) {
   const measure = (now) => {
     if (now - measured < 300) return;
     measured = now;
+    openAt = NaN;
     zones = [];
     for (const el of document.querySelectorAll(QUIET)) {
-      const r = el.getBoundingClientRect();
+      // Measure the words, not the full-width box around them.
+      range.selectNodeContents(el);
+      const r = (el.firstChild ? range : el).getBoundingClientRect();
       if (r.bottom < -h || r.top > h * 2 || !r.width || el.closest(".panel, .entry, .sr-only")) continue;
       zones.push([r.left, r.top + scrollY, r.right, r.bottom + scrollY]);
     }
   };
-  // 0 on top of text, rising to 1 a short way outside it.
-  const openness = (x, y) => {
-    let k = 1;
-    for (const z of zones) {
-      const ox = Math.max(z[0] - x, 0, x - z[2]), oy = Math.max(z[1] - scrollY - y, 0, y - z[3] + scrollY);
-      if (ox < 40 && oy < 40) k = Math.min(k, Math.hypot(ox, oy) / 40);
+  // One value per grid cell: 0 on top of text, rising to 1 a short way outside it.
+  const clearText = () => {
+    if (openAt === scrollY) return;
+    openAt = scrollY;
+    open.fill(1);
+    for (const [left, top, right, bottom] of zones) {
+      const y0 = top - scrollY, y1 = bottom - scrollY;
+      if (y1 < -CLEAR || y0 > h + CLEAR) continue;
+      const i0 = Math.max(0, Math.floor((left - CLEAR) / gap)), i1 = Math.min(cols - 1, Math.ceil((right + CLEAR) / gap));
+      const j0 = Math.max(0, Math.floor((y0 - CLEAR) / gap)), j1 = Math.min(rows - 1, Math.ceil((y1 + CLEAR) / gap));
+      for (let j = j0; j <= j1; j++) {
+        const oy = Math.max(y0 - j * gap, 0, j * gap - y1);
+        for (let i = i0; i <= i1; i++) {
+          const ox = Math.max(left - i * gap, 0, i * gap - right);
+          const k = Math.hypot(ox, oy) / CLEAR, at = j * cols + i;
+          if (k < open[at]) open[at] = k;
+        }
+      }
     }
-    return k;
   };
 
   const draw = (dt) => {
     measure(performance.now());
+    clearText();
     clock += dt * settings.speed;
     const t = clock;
     const idle = performance.now() - pointer.seen > 2600;
@@ -86,7 +100,6 @@ export function startField(canvas) {
     const base = Math.min(w, h) * 0.27 * settings.ring;
     const radius = base * (1 + 0.1 * Math.sin(t * 0.9));
     const width = Math.max(58, base * 0.42);
-    const shift = (scrollY * 0.14) % h;
     for (let i = ripples.length; i--;) {
       ripples[i].r += dt * 720;
       if (ripples[i].r > Math.max(w, h) * 1.2) ripples.splice(i, 1);
@@ -94,10 +107,7 @@ export function startField(canvas) {
     for (const b of buckets) b.length = 0;
 
     for (const d of dots) {
-      const hx = d.x + Math.sin(t * 0.5 + d.s) * 5;
-      let hy = d.y - shift;
-      if (hy < -20) hy += h + 20;
-      hy += Math.cos(t * 0.4 + d.s) * 5;
+      const hx = d.x, hy = d.y;
       const dx = hx - focus.x, dy = hy - focus.y;
       const dist = Math.hypot(dx, dy) || 1;
       const ux = dx / dist, uy = dy / dist;
@@ -108,10 +118,10 @@ export function startField(canvas) {
       let push = 0;
       if (settings.mode === "gather") {
         glow = Math.exp(-dist / (base * 1.1));
-        push = -Math.min(dist * 0.55, base * glow * 0.9);
+        push = -Math.min(dist * 0.45, base * glow * 0.5);
       } else {
         const inside = Math.max(0, 1 - dist / edge);
-        push = inside * inside * base * (settings.mode === "scatter" ? 1.5 : 0.55) + glow * Math.sin(t * 2 + d.s) * 7;
+        push = inside * inside * base * (settings.mode === "scatter" ? 1.2 : 0.22) + glow * Math.sin(t * 2 - dist * 0.03) * 4;
       }
       for (const r of ripples) {
         const k = Math.hypot(hx - r.x, hy - r.y) - r.r;
@@ -120,26 +130,27 @@ export function startField(canvas) {
         push += g * 16;
       }
       const px = hx + ux * push, py = hy + uy * push;
-      const open = zones.length ? openness(px, py) : 1;
-      if (open < 0.12) continue;
-      const v = (0.16 + glow * 0.84) * strength * open;
-      const level = Math.min(LEVELS - 1, (v * LEVELS) | 0);
-      const len = 0.4 + glow * 4.2;
-      buckets[level * COLOURS + d.c].push(px - ux * len, py - uy * len, px + ux * len, py + uy * len);
+      const i = Math.round(px / gap), j = Math.round(py / gap);
+      if (i < 0 || j < 0 || i >= cols || j >= rows) continue;
+      const v = (0.17 + glow * 0.83) * strength * open[j * cols + i];
+      if (v < 0.03) continue;
+      buckets[Math.min(LEVELS - 1, (v * LEVELS) | 0) * COLOURS + d.c].push(px, py);
     }
 
     ctx.clearRect(0, 0, w, h);
-    ctx.lineCap = "round";
     for (let l = 0; l < LEVELS; l++) {
-      ctx.globalAlpha = 0.22 + (l / (LEVELS - 1)) * 0.76;
-      ctx.lineWidth = 1.5 + l * 0.34;
+      const k = l / (LEVELS - 1), size = 0.75 + k * 1.45;
+      ctx.globalAlpha = 0.4 + k * 0.58;
       for (let c = 0; c < COLOURS; c++) {
         const b = buckets[l * COLOURS + c];
         if (!b.length) continue;
-        ctx.strokeStyle = palette[c];
+        ctx.fillStyle = palette[c];
         ctx.beginPath();
-        for (let i = 0; i < b.length; i += 4) { ctx.moveTo(b[i], b[i + 1]); ctx.lineTo(b[i + 2], b[i + 3]); }
-        ctx.stroke();
+        for (let i = 0; i < b.length; i += 2) {
+          ctx.moveTo(b[i] + size, b[i + 1]);
+          ctx.arc(b[i], b[i + 1], size, 0, 6.2832);
+        }
+        ctx.fill();
       }
     }
   };
@@ -157,6 +168,12 @@ export function startField(canvas) {
     if (motionOn() && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(loop); }
     else if (!motionOn()) draw(0);
   };
+  // The grid stays put on screen, so a paused field still has to clear moving text.
+  let queued = 0;
+  const scrolled = () => {
+    if (motionOn() || queued) return;
+    queued = requestAnimationFrame(() => { queued = 0; draw(0); });
+  };
   const move = (e) => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.seen = performance.now(); };
   const touch = (e) => move(e.touches[0]);
   const down = (e) => { move(e); if (motionOn() && ripples.length < 4) ripples.push({ x: e.clientX, y: e.clientY, r: 0 }); };
@@ -164,6 +181,7 @@ export function startField(canvas) {
   addEventListener("pointermove", move, { passive: true });
   addEventListener("touchmove", touch, { passive: true });
   addEventListener("pointerdown", down, { passive: true });
+  addEventListener("scroll", scrolled, { passive: true });
   addEventListener("resize", resize);
   document.addEventListener("visibilitychange", sync);
   const off = onMotionChange(sync);
@@ -179,6 +197,8 @@ export function startField(canvas) {
     removeEventListener("pointermove", move);
     removeEventListener("touchmove", touch);
     removeEventListener("pointerdown", down);
+    cancelAnimationFrame(queued);
+    removeEventListener("scroll", scrolled);
     removeEventListener("resize", resize);
     document.removeEventListener("visibilitychange", sync);
     off();

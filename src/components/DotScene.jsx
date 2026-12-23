@@ -2,6 +2,8 @@ import { useEffect, useRef } from "react";
 import { COUNT, scenes } from "../lib/scenes.js";
 import { motionOn, useMotion } from "../lib/motion.js";
 
+const SHADES = 12;
+
 // Dots on springs that hold a shape, scatter from the pointer and re-form.
 export default function DotScene({ scene, colors, className = "" }) {
   const canvas = useRef(null);
@@ -19,6 +21,8 @@ export default function DotScene({ scene, colors, className = "" }) {
     let w = 0, h = 0, unit = 1, raf = 0, seen = true, t = 2.4, last = 0;
     const pointer = { x: -1e4, y: -1e4 };
     const dots = Array.from({ length: COUNT }, () => ({ x: Math.random() * 1.4 - 0.2, y: Math.random() * 1.4 - 0.2, vx: 0, vy: 0, a: 0, size: 1 }));
+
+    const batches = Array.from({ length: 3 * (SHADES + 1) }, () => []);
 
     const frame = (dt) => {
       const { scene: name, colors: ink } = live.current;
@@ -40,12 +44,19 @@ export default function DotScene({ scene, colors, className = "" }) {
           d.x += d.vx * step; d.y += d.vy * step;
           d.a += (alpha - d.a) * 0.12; d.size += (size - d.size) * 0.14;
         }
-        ctx.globalAlpha = d.a;
-        ctx.fillStyle = ink[colour];
-        ctx.beginPath();
-        ctx.arc(left + d.x * side, top + d.y * side, d.size * unit, 0, 6.283);
-        ctx.fill();
+        const shade = Math.round(d.a * SHADES);
+        if (shade > 0) batches[colour * (SHADES + 1) + Math.min(shade, SHADES)].push(left + d.x * side, top + d.y * side, d.size * unit);
       }
+      // One fill per colour and shade is far cheaper than one per dot.
+      batches.forEach((b, n) => {
+        if (!b.length) return;
+        ctx.globalAlpha = (n % (SHADES + 1)) / SHADES;
+        ctx.fillStyle = ink[(n / (SHADES + 1)) | 0];
+        ctx.beginPath();
+        for (let i = 0; i < b.length; i += 3) { ctx.moveTo(b[i] + b[i + 2], b[i + 1]); ctx.arc(b[i], b[i + 1], b[i + 2], 0, 6.283); }
+        ctx.fill();
+        b.length = 0;
+      });
     };
     const resize = () => {
       const dpr = Math.min(devicePixelRatio || 1, 2);
