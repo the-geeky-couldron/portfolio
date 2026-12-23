@@ -19,7 +19,7 @@ const keys = [
   "genai llm generative experience",
   "rag rag experience approach retrieval vector evaluation hallucination embeddings cost",
   "agent agentic mcp langgraph protocol",
-  "client client tagging images",
+  "client tagging images catalogue taxonomy consumer products",
   "searchiq seo google keyword",
   "pyspark spark glue pipeline faster performance big data amazon cloud cost cut reduce save",
   "credit risk scorecard finance banking",

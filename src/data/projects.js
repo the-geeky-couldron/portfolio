@@ -78,9 +78,9 @@ export const projects = [
     tech: "GCP, RAG, embeddings, Flask",
   },
   {
-    id: "client-tagging",
+    id: "catalogue-tagging",
     study: "product-tagging",
-    title: "Client multimodal tagging",
+    title: "Multimodal product tagging",
     group: "GenAI",
     desc: "Product tagging that combines image signals with text scraped from product pages, cutting manual taxonomy work.",
     tech: "Vision-language models, Python",

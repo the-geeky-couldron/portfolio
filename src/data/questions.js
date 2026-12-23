@@ -16,7 +16,7 @@ export const questions = [
     a: "I hold Anthropic's Introduction to Model Context Protocol certificate. I published yobitsugi on PyPI, which connects security scanners to AI coding assistants, and I build stateful agent workflows with LangGraph.",
   },
   {
-    q: "What did you build for Client?",
+    q: "What did you build for product tagging?",
     a: "An automated tagging system that reads product images alongside catalogue text and maps each product to standard taxonomy tags. It greatly reduced the manual categorising their content teams had to do.",
   },
   {

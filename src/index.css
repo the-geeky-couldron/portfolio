@@ -267,7 +267,7 @@ input::placeholder { color: var(--soft); opacity: 1; }
 .field-nl-to-sql { --panel: #a9c8ff; --fg: var(--ink); --focus: var(--ink); }
 .field-pymc { --panel: #d3df72; --fg: var(--ink); --focus: var(--ink); }
 .field-seo-similarity { --panel: #73506b; --fg: #fff; --focus: #fff; }
-.field-client-tagging { --panel: #a82a60; --fg: #fff; --focus: #fff; }
+.field-catalogue-tagging { --panel: #a82a60; --fg: #fff; --focus: #fff; }
 .field-halcyon-classifier { --panel: #44661a; --fg: #fff; --focus: #fff; }
 
 /* Explore pages */
