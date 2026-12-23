@@ -9,7 +9,7 @@ const panels = [
   { id: "wallmuse", name: "WallMuse Studio", what: "Poster maker", img: "wallmuse-poster", w: 538, h: 418 },
 ];
 
-export default function Hero({ onResume }) {
+export default function Hero() {
   const root = useRef(null);
 
   useGSAP(() => {
@@ -28,12 +28,12 @@ export default function Hero({ onResume }) {
         <h1>{profile.name}</h1>
         <div>
           <p className="hero-statement">
-            I build AI systems at work and ship whole products on my own time.
+            I lead a team building agentic AI, and ship whole products on my own time.
           </p>
-          <p className="hero-role">{profile.role} in {profile.location}.</p>
+          <p className="hero-role">{profile.role} at {profile.company}, based in {profile.location}.</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a href="#work" className="button">See projects</a>
-            <button type="button" className="button button-quiet" onClick={onResume}>Get résumé</button>
+            <a href={profile.resume} download className="button button-quiet">Download résumé</a>
           </div>
         </div>
       </div>

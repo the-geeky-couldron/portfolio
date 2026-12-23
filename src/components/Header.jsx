@@ -9,7 +9,7 @@ const links = [
   ["Contact", "#contact"],
 ];
 
-export default function Header({ onResume }) {
+export default function Header() {
   const [open, setOpen] = useState(false);
   const toggle = useRef(null);
 
@@ -32,7 +32,7 @@ export default function Header({ onResume }) {
           {links.map(([label, href]) => (
             <a key={href} href={href} className="nav-link">{label}</a>
           ))}
-          <button type="button" className="button button-small" onClick={onResume}>Résumé</button>
+          <a href={profile.resume} download className="button button-small">Résumé</a>
         </nav>
         <button
           ref={toggle}
@@ -50,7 +50,7 @@ export default function Header({ onResume }) {
         {links.map(([label, href]) => (
           <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>
         ))}
-        <button type="button" onClick={() => { setOpen(false); onResume(); }}>Résumé</button>
+        <a href={profile.resume} download onClick={() => setOpen(false)}>Résumé</a>
       </nav>
     </header>
   );

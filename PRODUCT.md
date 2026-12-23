@@ -1,6 +1,6 @@
 # Product
 
-A personal portfolio for Aryaroop Majumder, a data science specialist and ML engineer in Bengaluru.
+A personal portfolio for Aryaroop Majumder, Manager, Data Science at Brainlabs in Bengaluru.
 
 - **Mode:** Experience. The work leads and the interface stays quiet.
 - **Audience:** recruiters, hiring managers and developers, often on a phone and short of time.
@@ -9,7 +9,7 @@ A personal portfolio for Aryaroop Majumder, a data science specialist and ML eng
 
 ## Rules
 
-- Facts about personal projects come from their READMEs. Work claims come from the résumés.
+- Facts about personal projects come from their READMEs. Work claims and download counts come from the résumé.
 - Company projects are named and marked private. Never publish review data, colleagues' emails or full surnames.
 - Show a product's own screens. Do not present reference material as output.
 - Do not simulate live data, AI responses or activity.

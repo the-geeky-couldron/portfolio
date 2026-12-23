@@ -1,13 +1,24 @@
 export const experience = [
   {
-    role: "Data science specialist",
-    dates: "Apr 2025 to present",
+    role: "Manager, Data Science",
+    org: "Brainlabs",
+    dates: "Sep 2026 to present",
     points: [
-      "Built and deployed the SearchIQ SEO suite on GCP, with embedding search and topic clustering.",
-      "Shipped multimodal product tagging for Client, combining page text with image classification.",
-      "Created a client-agnostic topic classifier for the Halcyon project.",
-      "Delivered SERP feature analysis, keyword volume mapping and an in-house alternative to Screaming Frog.",
-      "Run sessions for colleagues on Docker, Bayesian marketing mix modelling and agentic AI.",
+      "Promoted after 17 months to lead a team of 5 building agentic AI tools.",
+      "Lead delivery of two tool lines: agentic time series forecasting and agentic SEO audits.",
+    ],
+  },
+  {
+    role: "Data science specialist",
+    org: "Brainlabs",
+    dates: "Apr 2025 to Aug 2026",
+    points: [
+      "Designed and delivered SearchIQ, an AI SEO product suite on GCP that cut analysis time by 85%.",
+      "Built its retrieval layer with hybrid search, Pinecone and FAISS, raising keyword analysis accuracy to 95%.",
+      "Brought platform cost from over $500 to between $100 and $150 for more than 200 users.",
+      "Built a client-agnostic topic classifier that cut classification cost by 60% and turnaround by 30%.",
+      "Automated product tagging for a global consumer brand, using image signals, page content and validation.",
+      "Ran team sessions on Docker, GitHub Actions, Airflow and LangGraph.",
     ],
   },
   {

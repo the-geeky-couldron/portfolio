@@ -19,7 +19,7 @@ npm run preview
 
 | To change | Edit |
 |---|---|
-| Name, contact details, résumés | `src/data/profile.js` |
+| Name, role, contact details, résumé | `src/data/profile.js` |
 | Featured and other projects | `src/data/projects.js` |
 | Jobs | `src/data/experience.js` |
 | Questions and answers | `src/data/questions.js` |
@@ -27,7 +27,7 @@ npm run preview
 | Colleague quotes | `src/data/testimonials.js` |
 | Colours, type and layout | `src/index.css` |
 
-Project images live in `public/projects/` and résumés in `public/`. A new featured project also needs a colour in `src/index.css` and its media and motion in `src/components/Featured.jsx`.
+Project images live in `public/projects/` and the résumé is `public/Aryaroop_Majumder_Resume.pdf`. A new featured project also needs a colour in `src/index.css` and its media and motion in `src/components/Featured.jsx`.
 
 `PRODUCT.md` and `DESIGN.md` explain the content and design rules. The design skills used are listed in `.claude/skills/README.md`.
 

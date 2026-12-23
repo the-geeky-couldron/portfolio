@@ -98,7 +98,8 @@ h1 { font-size: clamp(2.9rem, 8.2vw, 6rem); font-stretch: 122%; font-weight: 780
 .product h3 { font-size: clamp(2.5rem, 5vw, 4.5rem); font-stretch: 118%; line-height: 1; letter-spacing: -0.035em; }
 .product-line { text-wrap: balance; margin-top: 1rem; font-size: clamp(1.25rem, 1.8vw, 1.6rem); font-weight: 600; line-height: 1.3; }
 .product-desc { max-width: 34rem; margin-top: 1rem; }
-.product-tech { max-width: 34rem; margin-top: 1rem; font-size: 0.95rem; font-weight: 600; }
+.product-proof { margin-top: 1rem; font-size: 1.125rem; font-weight: 700; }
+.product-tech { max-width: 34rem; margin-top: 1rem; font-size: 0.95rem; }
 .media { position: relative; min-width: 0; }
 .media img { height: auto; box-shadow: 0 18px 40px -18px rgb(10 20 35 / 0.55); }
 .media-waypoint { display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; max-width: 40rem; }
@@ -204,28 +205,12 @@ summary::-webkit-details-marker { display: none; }
 .contact-links ul > li > * { display: inline-block; padding-block: 0.6rem; font-weight: 600; text-decoration: underline 2px transparent; text-underline-offset: 5px; transition: text-decoration-color 160ms ease; }
 .contact-legal { margin-top: 2rem; font-size: 0.95rem; }
 
-/* Résumé dialog */
-.resume { width: min(42rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; border-radius: 0.9rem; background: var(--paper); color: var(--ink); overscroll-behavior: contain; }
-.resume::backdrop { background: rgb(20 35 59 / 0.6); }
-.resume-body { padding: clamp(1.25rem, 4vw, 2rem); }
-.resume h2 { font-size: 1.75rem; }
-.resume ul { margin-top: 1rem; }
-.resume li a { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; margin-inline: -0.75rem; padding: 0.9rem 0.75rem; border-radius: 0.5rem; transition: background-color 160ms ease; }
-.resume li a > span:first-child > * { display: block; }
-.resume li svg { flex: none; }
-@media (prefers-reduced-motion: no-preference) {
-  .resume, .resume::backdrop { opacity: 0; transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out), overlay 200ms allow-discrete, display 200ms allow-discrete; }
-  .resume { transform: scale(0.97); }
-  .resume[open], .resume[open]::backdrop { opacity: 1; transform: none; }
-  @starting-style { .resume[open], .resume[open]::backdrop { opacity: 0; } .resume[open] { transform: scale(0.97); } }
-}
-
 @media (hover: hover) and (pointer: fine) {
   .button:hover { background: #26406a; }
   .button-quiet:hover, .filters button:hover:not([aria-pressed="true"]) { background: #bdd6e9; }
   .button-field:hover { background: color-mix(in srgb, var(--fg) 88%, var(--bg)); }
   .button-field-quiet:hover { background: color-mix(in srgb, #000 34%, var(--bg)); }
-  .icon-button:hover, .resume li a:hover { background: var(--sky); }
+  .icon-button:hover { background: var(--sky); }
   .nav-link:hover { text-decoration-color: var(--crimson); }
   .hero-panel:hover img { translate: -50% -0.75rem; }
   .hero-panel.field-signalbound:hover img, .hero-panel.field-wallmuse:hover img { translate: 0 -0.75rem; }

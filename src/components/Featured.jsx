@@ -116,6 +116,7 @@ export default function Featured() {
               <h3>{project.title}</h3>
               <p className="product-line">{project.line}</p>
               <p className="product-desc">{project.desc}</p>
+              {project.proof && <p className="product-proof">{project.proof}</p>}
               <p className="product-tech">{project.tech}</p>
               <div className="mt-6 flex flex-wrap gap-3">
                 {project.release && (

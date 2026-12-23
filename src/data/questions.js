@@ -1,11 +1,15 @@
 export const questions = [
   {
-    q: "What do you do with generative AI at work?",
+    q: "What do you do now?",
+    a: "I'm Manager, Data Science at Brainlabs, promoted in September 2026 after 17 months as a data science specialist. I lead a team of 5 that builds agentic AI tools for time series forecasting and SEO audits.",
+  },
+  {
+    q: "What have you built with generative AI at work?",
     a: "I built a product-tagging engine for a global consumer brand that combines image signals, web scraping and classification rules. I also shipped an AI SEO tool on GCP that uses RAG, embedding clustering and topic analysis, and cut research time by 85%.",
   },
   {
     q: "How do you approach retrieval and LLM engineering?",
-    a: "I built a hybrid RAG application on my own, with Qdrant for dense search, BM25 for sparse search, rank fusion, reranking and conversation-aware retrieval. I check context relevance, hallucination risk and answer correctness. On one platform I brought running costs down from over $500 to between $100 and $150 for hundreds of active users.",
+    a: "I built a hybrid RAG application on my own, with Qdrant for dense search, BM25 for sparse search, rank fusion, reranking and conversation-aware retrieval. I check context relevance, hallucination risk and answer correctness. On one platform I brought running costs down from over $500 to between $100 and $150 for more than 200 users.",
   },
   {
     q: "What is your experience with agents and MCP?",

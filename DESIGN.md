@@ -23,7 +23,7 @@ Mona Sans, one self-hosted variable family. Display text is widened (`font-stret
 84rem maximum width, left-aligned. Lists sit on open space or a thin rule instead of in cards.
 
 ## Motion
-GSAP handles scroll and filtering. CSS handles hover, press, menu, questions and the résumé dialog.
+GSAP handles scroll and filtering. CSS handles hover, press, menu and questions.
 
 - **Opening:** the four fields open upward in about a second. Text is never hidden.
 - **Signature moment:** on large screens the products stack with `position: sticky`, and scroll drives each product's own arrival. Native scrolling is untouched. Smaller screens get a normal list.
