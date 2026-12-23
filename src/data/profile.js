@@ -9,5 +9,5 @@ export const profile = {
   githubHandle: "the-geeky-couldron",
   linkedin: "https://www.linkedin.com/in/aryaroop-majumder-a779691bb",
   medium: "https://aryaroop04.medium.com/",
-  resume: "./Aryaroop_Majumder_Resume.pdf",
+  resume: "/portfolio/Aryaroop_Majumder_Resume.pdf",
 };

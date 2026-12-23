@@ -10,7 +10,7 @@ Needs Node 22 or newer.
 
 ```bash
 npm install
-npm run dev       # http://localhost:5173
+npm run dev       # http://localhost:5173/portfolio/
 npm run build     # output in dist/
 npm run preview
 ```
@@ -20,14 +20,24 @@ npm run preview
 | To change | Edit |
 |---|---|
 | Name, role, contact details, résumé | `src/data/profile.js` |
-| Featured and other projects | `src/data/projects.js` |
+| Project list | `src/data/projects.js` |
+| Product pages | `src/data/products.js` |
+| Page titles and descriptions | `src/data/routes.js` |
+| Skills and education | `src/data/about.js` |
+| Chat answers | `src/lib/answers.js` |
 | Jobs | `src/data/experience.js` |
-| Questions and answers | `src/data/questions.js` |
+| Questions the chat can answer | `src/data/questions.js` |
 | Certifications | `src/data/certifications.js` |
 | Colleague quotes | `src/data/testimonials.js` |
 | Colours, type and layout | `src/index.css` |
 
-Project images live in `public/projects/` and the résumé is `public/Aryaroop_Majumder_Resume.pdf`. A new featured project also needs a colour in `src/index.css` and its media and motion in `src/components/Featured.jsx`.
+Project images live in `public/projects/` and the résumé is `public/Aryaroop_Majumder_Resume.pdf`.
+
+## How it works
+
+- **Pages:** the build writes one HTML file per route, so every page has its own address and preview on GitHub Pages. Add a page in `src/data/routes.js` and `src/App.jsx`.
+- **Chat:** it searches the site's own content in the browser. There is no AI model, server or API key.
+- **Animation:** see `DESIGN.md`.
 
 `PRODUCT.md` and `DESIGN.md` explain the content and design rules. The design skills used are listed in `.claude/skills/README.md`.
 
