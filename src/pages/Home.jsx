@@ -3,6 +3,7 @@ import { ArrowRight, MessageCircle } from "lucide-react";
 import { ask } from "../components/Chat.jsx";
 import Img from "../components/Img.jsx";
 import { profile } from "../data/profile.js";
+import { cases } from "../data/cases.js";
 import { featured } from "../data/projects.js";
 import { usePageMotion } from "../lib/effects.js";
 import { Link } from "../lib/router.jsx";
@@ -74,9 +75,24 @@ export default function Home() {
         </div>
         <div data-rise>
           <p className="lead">I joined Brainlabs as a specialist in April 2025 and was promoted to manager 17 months later. My team of 5 builds agentic AI for time series forecasting and SEO audits.</p>
-          <p className="lead">Before that I built SearchIQ, which cut SEO analysis time by 85%.</p>
           <Link to="/about/" className="text-link">Read my story <ArrowRight aria-hidden="true" size={18} /></Link>
         </div>
+      </section>
+
+      <section className="wrap section case-section" aria-labelledby="cases">
+        <h2 id="cases" data-split>How the work gets done</h2>
+        <ul className="case-list" data-rise="children">
+          {cases.map((c) => (
+            <li key={c.id}>
+              <Link to={`/work/${c.id}/`} style={{ "--case": c.colors[0] }}>
+                <h3>{c.title}</h3>
+                <p>{c.line}</p>
+                <p className="case-figure">{c.figure}</p>
+                <ArrowRight aria-hidden="true" size={26} />
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="wrap section ask" aria-labelledby="ask">

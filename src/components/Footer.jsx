@@ -8,7 +8,7 @@ export default function Footer() {
         <h2>Have something to build? Write to me.</h2>
         <a href={`mailto:${profile.email}`} className="contact-email">{profile.email}</a>
         <div className="contact-links">
-          <p>{profile.location}<br /><a href={`tel:${profile.phone.replaceAll(" ", "")}`}>{profile.phone}</a></p>
+          <p>{profile.location}</p>
           <ul>
             <li><a href={profile.github} target="_blank" rel="noreferrer">GitHub</a></li>
             <li><a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></li>

@@ -1,13 +1,22 @@
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, Lock, Search } from "lucide-react";
 import { featured, groups, projects } from "../data/projects.js";
+import DotMark from "../components/DotMark.jsx";
+import { cases } from "../data/cases.js";
+import { explore } from "../data/explore.js";
+import { products } from "../data/products.js";
 import { usePageMotion } from "../lib/effects.js";
 import { gsap, Flip, ScrollTrigger, useGSAP } from "../lib/gsap.js";
 import { motionOn } from "../lib/motion.js";
 import { Link } from "../lib/router.jsx";
 
 const group = { waypoint: "Tools and apps", stow: "Tools and apps", signalbound: "GenAI", wallmuse: "GenAI" };
-const all = [...featured.map((p) => ({ ...p, desc: p.line, group: group[p.id], page: `/${p.id}/` })), ...projects];
+const all = [...featured.map((p) => ({ ...p, desc: p.line, group: group[p.id], page: `/${p.id}/`, scene: products[p.id].scene, wide: true })), ...projects.map((p) => ({
+  ...p,
+  page: explore[p.id] && `/work/${p.id}/`,
+  scene: explore[p.id]?.scene ?? cases.find((c) => c.id === p.study)?.scene ?? { "nl-to-sql": "table", pymc: "posterior", "seo-similarity": "overlap" }[p.id],
+  wide: p.lead,
+}))];
 const count = (name) => all.filter((p) => name === "All" || p.group === name).length;
 
 export default function Work() {
@@ -62,12 +71,14 @@ export default function Work() {
       <p className="sr-only" role="status">{shown.size} projects shown</p>
       <ul className="entries">
         {all.map((p) => (
-          <li key={p.id} data-flip-id={p.id} className={`entry ${p.page ? `entry-main field-${p.id}` : ""}`} hidden={!shown.has(p.id)}>
+          <li key={p.id} data-flip-id={p.id} className={`entry ${p.wide ? "entry-main" : ""} field-${p.id}`} hidden={!shown.has(p.id)}>
+            <DotMark scene={p.scene} />
             <h2>{p.title}</h2>
             <p>{p.desc}</p>
             <p className="entry-tech">{p.tech}</p>
             <p className="entry-links">
               {p.page && <Link to={p.page}>Explore<span className="sr-only"> {p.title}</span> <ArrowRight aria-hidden="true" size={16} /></Link>}
+              {p.study && <Link to={`/work/${p.study}/`}>Read case study<span className="sr-only"> on {p.title}</span> <ArrowRight aria-hidden="true" size={16} /></Link>}
               {p.repo ? (
                 <a href={p.repo} target="_blank" rel="noreferrer">View code<span className="sr-only"> for {p.title}</span> <ArrowUpRight aria-hidden="true" size={16} /></a>
               ) : (

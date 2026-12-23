@@ -10,6 +10,10 @@ import Work from "./pages/Work.jsx";
 import About from "./pages/About.jsx";
 import Playground from "./pages/Playground.jsx";
 import Product from "./pages/Product.jsx";
+import Case from "./pages/Case.jsx";
+import { cases } from "./data/cases.js";
+import Explore from "./pages/Explore.jsx";
+import { explore } from "./data/explore.js";
 import NotFound from "./pages/NotFound.jsx";
 
 const pages = {
@@ -21,6 +25,8 @@ const pages = {
   "/stow/": <Product id="stow" />,
   "/signalbound/": <Product id="signalbound" />,
   "/wallmuse/": <Product id="wallmuse" />,
+  ...Object.fromEntries(cases.map((c) => [`/work/${c.id}/`, <Case id={c.id} />])),
+  ...Object.fromEntries(Object.keys(explore).map((id) => [`/work/${id}/`, <Explore id={id} />])),
 };
 
 export default function App() {

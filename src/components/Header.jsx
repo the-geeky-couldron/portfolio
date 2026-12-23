@@ -25,7 +25,7 @@ export default function Header() {
   }, [open]);
 
   const items = links.map(([label, to]) => (
-    <Link key={to} to={to} aria-current={path === to ? "page" : undefined}>{label}</Link>
+    <Link key={to} to={to} aria-current={path === to ? "page" : path.startsWith(to) ? "true" : undefined}>{label}</Link>
   ));
 
   return (

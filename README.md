@@ -22,6 +22,8 @@ npm run preview
 | Name, role, contact details, résumé | `src/data/profile.js` |
 | Project list | `src/data/projects.js` |
 | Product pages | `src/data/products.js` |
+| Work case studies | `src/data/cases.js` |
+| Explore pages for public projects | `src/data/explore.js`, with demos in `src/components/demos.jsx` |
 | Page titles and descriptions | `src/data/routes.js` |
 | Skills and education | `src/data/about.js` |
 | Chat answers | `src/lib/answers.js` |

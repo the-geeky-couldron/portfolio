@@ -18,7 +18,7 @@ export default function DotScene({ scene, colors, className = "" }) {
 
   useEffect(() => {
     const el = canvas.current, ctx = el.getContext("2d");
-    let w = 0, h = 0, unit = 1, raf = 0, seen = true, t = 2.4, last = 0;
+    let w = 0, h = 0, unit = 1, raf = 0, seen = true, t = 7, last = 0;
     const pointer = { x: -1e4, y: -1e4 };
     const dots = Array.from({ length: COUNT }, () => ({ x: Math.random() * 1.4 - 0.2, y: Math.random() * 1.4 - 0.2, vx: 0, vy: 0, a: 0, size: 1 }));
 

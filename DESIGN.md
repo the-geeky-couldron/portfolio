@@ -29,6 +29,9 @@ Always shown whole. Never crop a screen to fill a shape.
 
 - The field is a dot matrix: an even 10px grid of small round dots that grow and brighten near the pointer. Never lines or dashes.
 - Dots fade behind text. New text elements must match `QUIET` in `field.js`.
+- Every project has its own card colour (`.field-<id>` in `src/index.css`) and dot picture. Company work keeps the colour but shows a lock and no code.
+- Explore pages use only facts, figures and code from the public repository. A demo says so when any of its content is made up.
+- Each work case study has its own scene and colour. Result figures use a hundred dots, one per percent, and only for figures that are a share.
 - Navigation can be interrupted, and the last click wins.
 - Tilt and magnetism need a mouse. On touch screens the field follows the finger, or drifts by itself.
 - The field drops to half rate when nobody is interacting, and stops in background tabs.

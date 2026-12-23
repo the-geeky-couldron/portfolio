@@ -4,7 +4,6 @@ export const profile = {
   company: "Brainlabs",
   location: "Bengaluru, India",
   email: "aryaroop04@gmail.com",
-  phone: "",
   github: "https://github.com/the-geeky-couldron",
   githubHandle: "the-geeky-couldron",
   linkedin: "https://www.linkedin.com/in/aryaroop-majumder-a779691bb",

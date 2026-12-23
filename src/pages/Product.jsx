@@ -9,7 +9,7 @@ import { gsap, useGSAP } from "../lib/gsap.js";
 import { motionOn } from "../lib/motion.js";
 import { Link } from "../lib/router.jsx";
 
-function Viewer({ viewer }) {
+export function Viewer({ viewer }) {
   const [index, setIndex] = useState(0);
   const frame = useRef(null);
   const started = useRef(false);

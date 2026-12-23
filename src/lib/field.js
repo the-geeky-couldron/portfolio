@@ -8,20 +8,21 @@ export const defaults = { ring: 1, density: 1, speed: 1, mode: "ring" };
 export const settings = { ...defaults };
 
 // Dots fade out behind these, so text and drawings stay clear.
-const QUIET = "main :is(h1, h2, h3, p, dt, dd, blockquote, figcaption, label, summary), main .timeline ul, main .results ol, main .dot-scene";
+const QUIET = "main :is(h1, h2, h3, p, dt, dd, blockquote, figcaption, label, summary), main .timeline ul, main .results ol, main .dot-scene, main .hundred";
 
 const LEVELS = 7;
 const CLEAR = 30; // px of fade around text
 const COLOURS = 5;
 let instance = null;
+let world = "home"; // kept here because a page can choose before the field starts
 
-export const setWorld = (name) => instance?.setWorld(name);
+export const setWorld = (name) => { world = name; instance?.setWorld(name); };
 export const refreshField = () => instance?.resize();
 
 export function startField(canvas) {
   const ctx = canvas.getContext("2d");
   let w, h, dots = [], raf = 0, last = 0, clock = 0;
-  let palette = worlds.home;
+  let palette = worlds[world] ?? worlds.home;
   let strength = 1;
   const pointer = { x: 0, y: 0, seen: -1e9 };
   const focus = { x: 0, y: 0 };
